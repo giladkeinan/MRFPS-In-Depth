@@ -133,7 +133,7 @@ textarea{width:100%;min-height:120px;border:1px solid var(--line);border-radius:
  <button class="menu" id="menu" aria-expanded="false" aria-controls="toc">תוכן</button>
  <a class="brand" href="#home">MRFPS <span>·</span> קורס</a>
  <div class="prog"><span id="ptxt"></span><div class="bar" aria-hidden="true"><i id="pbar"></i></div></div>
- <div class="links"><a href="index.html">דף הבית IN-DEPTH ↗</a><a href="agents.html">פירוט הסוכנים ↗</a></div>
+ <div class="links"><a href="index.html" target="_blank" rel="noopener">דף הבית IN-DEPTH ↗</a><a href="agents.html" target="_blank" rel="noopener">פירוט הסוכנים ↗</a></div>
 </div>
 <div class="wrap">
  <nav class="toc" id="toc" aria-label="יחידות הקורס"></nav>
@@ -158,7 +158,7 @@ function auto(k){
  if(k==='rules')return table(['הכלל','משמעות'],A.rules.map(r=>[r[0],r[1]])).replace(/<td>/,'<td>');
  if(k==='states')return table(['תוצאה','שם','משמעות','הפעולה הנגזרת'],A.states.map(s=>[s[0],s[1],s[2],s[3]]));
  if(k==='basic')return `<ol>${A.basic.map(b=>`<li><b>${esc(b)}</b></li>`).join('')}</ol>`;
- if(k==='layers')return `<div class="tw"><table><thead><tr><th>#</th><th>שכבה</th><th>השאלה</th><th>התוצר</th><th>מנועים</th></tr></thead><tbody>${A.layers.map((l,i)=>`<tr><td><a href="${HOME}#L${i+1}">${i+1}</a></td><td><b>${esc(l[0])}</b></td><td>${esc(l[1])}</td><td>${esc(l[2])}</td><td>${l[3].map(n=>`<a href="${HOME}#E${n}">${n}</a>`).join(', ')}</td></tr>`).join('')}</tbody></table></div>`;
+ if(k==='layers')return `<div class="tw"><table><thead><tr><th>#</th><th>שכבה</th><th>השאלה</th><th>התוצר</th><th>מנועים</th></tr></thead><tbody>${A.layers.map((l,i)=>`<tr><td><a href="${HOME}#L${i+1}" target="_blank" rel="noopener">${i+1}</a></td><td><b>${esc(l[0])}</b></td><td>${esc(l[1])}</td><td>${esc(l[2])}</td><td>${l[3].map(n=>`<a href="${HOME}#E${n}" target="_blank" rel="noopener">${n}</a>`).join(', ')}</td></tr>`).join('')}</tbody></table></div>`;
  if(k==='flow')return table(['שלב','שכבות','מה קורה'],A.flow.map(f=>[f[0],f[1],f[2]]));
  if(k==='pillars')return table(['עמוד תווך','מה זה אומר'],A.pillars.map(p=>[p[0],p[1]]));
  if(k==='engines_all')return D.engines.map(engBox).join('');
@@ -177,8 +177,8 @@ function engBox(e){const lay=A.layers.map((l,i)=>l[3].includes(e.n)?i+1:0).filte
  return `<details class="eng"><summary><span class="en-n">${e.n}</span><span><b>${esc(e.he)}</b><br><span class="en">${esc(e.en)}</span></span></summary><div class="eb">
  <p>${md(e.essence)}</p>${e.principle?`<div class="note">${md(e.principle)}</div>`:''}
  <h4 style="font-size:15px;margin:10px 0 4px">שלבי הפעולה (להעמקה)</h4><ol>${e.steps.map(s=>`<li>${md(s)}</li>`).join('')}</ol>
- <p class="meta">שכבות: ${lay.map(n=>`<a href="${HOME}#L${n}">${n}</a>`).join(', ')||'רוחבי'} · סוכנים: ${e.agents.length?esc(e.agents.join(', ')):'אין סוכן ייעודי, המנוע ממומש בכללים ואלגוריתמים'}</p>
- <p><a class="pill" href="${HOME}#E${e.n}">המנוע בדף הבית ↗</a> <a class="pill" href="${AGP}#E${e.n}">קלט, עיבוד ופלט של הסוכנים ↗</a></p></div></details>`}
+ <p class="meta">שכבות: ${lay.map(n=>`<a href="${HOME}#L${n}" target="_blank" rel="noopener">${n}</a>`).join(', ')||'רוחבי'} · סוכנים: ${e.agents.length?esc(e.agents.join(', ')):'אין סוכן ייעודי, המנוע ממומש בכללים ואלגוריתמים'}</p>
+ <p><a class="pill" href="${HOME}#E${e.n}" target="_blank" rel="noopener">המנוע בדף הבית ↗</a> <a class="pill" href="${AGP}#E${e.n}" target="_blank" rel="noopener">קלט, עיבוד ופלט של הסוכנים ↗</a></p></div></details>`}
 
 /* ---------- quiz ---------- */
 function quiz(qs,id,title){
@@ -212,7 +212,7 @@ function firstOpen(){const u=U.find(u=>!S.done[u.id]);return u?u.id:'final'}
 function unit(u){const i=u.n-1,prev=i?U[i-1].id:'home',next=i<U.length-1?U[i+1].id:'final';
  const cons=u.concepts.filter(c=>D.concepts[c]);
  return `<div class="kicker">${esc(u.part)} · יחידה ${u.n} מתוך ${U.length}</div><h1 class="ut">${esc(u.title)}</h1><div class="en">${esc(u.en)}</div>
- ${(u.layers.length||u.engines.length)?`<div class="pills">${u.layers.map(n=>`<a class="pill" href="${HOME}#L${n}">שכבה ${n}: <b>${esc(A.layers[n-1][0])}</b> ↗</a>`).join('')}${u.engines.map(n=>`<a class="pill" href="#eng-${n}">רכיב ${n}: <b>${esc(D.engines[n-1].he.split(' / ')[0])}</b></a>`).join('')}</div>`:''}
+ ${(u.layers.length||u.engines.length)?`<div class="pills">${u.layers.map(n=>`<a class="pill" href="${HOME}#L${n}" target="_blank" rel="noopener">שכבה ${n}: <b>${esc(A.layers[n-1][0])}</b> ↗</a>`).join('')}${u.engines.map(n=>`<a class="pill" href="#eng-${n}">רכיב ${n}: <b>${esc(D.engines[n-1].he.split(' / ')[0])}</b></a>`).join('')}</div>`:''}
  <div class="box goals"><h3>בסוף היחידה תוכל:</h3><ul>${u.goals.map(g=>`<li>${md(g)}</li>`).join('')}</ul></div>
  ${u.sections.map(([h,bs])=>`<section class="sec"><h2>${esc(h)}</h2>${bs.map(block).join('')}</section>`).join('')}
  ${u.case?`<div class="box case"><h3>המקרה המלווה: מערך החירום האזורי</h3>${block(u.case)}</div>`:''}
