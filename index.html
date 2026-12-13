@@ -136,6 +136,7 @@ details .body p{margin:0 0 6px}
 .pl{display:flex;flex-wrap:wrap;gap:6px}.pill.ag{direction:ltr;unicode-bidi:isolate}.pill.agp{border-color:var(--coral)}
 .more{display:inline-block;margin-top:8px;font-size:14px;font-weight:600}
 /* glossary */
+.xdef{display:inline-block;padding:3px 11px;border:1px solid #196e9d;border-radius:999px;color:#196e9d;font-size:13.5px;font-weight:600;text-decoration:none}.xdef:hover,.xdef:focus-visible{background:#196e9d;color:#fff}
 .gtools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px}
 .gtools input{flex:1 1 240px;font:16px Heebo;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);min-height:44px}
 .tabs{display:flex;gap:4px}
@@ -404,13 +405,15 @@ for(const e of E){const d=document.getElementById('E'+e.n);if(!d)continue;const 
 LAYERS.forEach((l,li)=>{const row=document.getElementById('L'+(li+1));if(!row)return;const n=agOf(l[3]).length;
  row.querySelector('.eng').insertAdjacentHTML('beforeend',`<a class="pill agp" href="${AGP}#L${li+1}">סוכני AI בשכבה (${n}) ←</a>`)});
 
+/* glossary: extended definitions on the concepts site */
+const XDEF={"אותות חלשים": "index.html#def-weak-signal", "אימות": "creation.html#def-verification", "אימות בלתי תלוי": "index.html#def-closure-test", "גרף ידע": "index.html#def-ontology", "דרישת מוכנות": "index.html#def-requirement", "הנחה": "index.html#def-assumption", "הערכת מוכנות": "index.html#def-assessment", "חשיבה מטא וביקורת עצמית": "index.html#def-cross-layer", "טענת מצב": "index.html#def-state-claim", "יעד": "index.html#def-objective", "כרטיס המלצה": "index.html#def-recommendation-card", "כרטיס משימה": "index.html#def-mission-card", "כרטיס ראיה": "index.html#def-evidence-card", "לקח שנלמד": "index.html#def-lesson", "מודל המציאות": "index.html#def-reality-model", "מוכנות מאומתת": "index.html#def-substantiation", "מוכנות מבוססת ראיות / מוכנות מוכחת": "index.html#def-principles", "מוכנות נדרשת": "index.html#def-required-readiness", "מחדל": "index.html#def-failure", "מחסום": "index.html#def-barrier", "ממצא": "creation.html#def-finding", "מעקות בטיחות": "index.html#def-cross-layer", "מצב בפועל": "index.html#def-reality-model", "מרווח המוכנות": "index.html#def-breaking-point", "משימה": "index.html#def-mission", "משימה ותכלית": "index.html#def-layer", "נקודת שבירה": "index.html#def-breaking-point", "סיכון": "index.html#def-risk", "סימולציה": "simulation-engine.html#def-simulation-engine", "עמית ביקורתי מבוסס AI": "critical-challenger.html#def-critical-challenger", "פעולה מתקנת": "index.html#def-corrective-action", "פער מוכנות": "index.html#def-readiness-gap", "צוות אדום": "index.html#def-challenge", "ראיה": "index.html#def-evidence", "ראיות סותרות": "index.html#def-contradiction", "רמת ביטחון": "index.html#def-confidence", "שער איכות": "index.html#def-quality-gate", "שער סגירת פעולה": "index.html#def-closure-test", "שרשרת כשל": "index.html#def-failure-chain", "תרחיש": "index.html#def-scenario", "תרחיש ייחוס": "index.html#def-ref-scenario", "תרחיש קיצון": "index.html#def-scenario"};
 /* glossary */
 let gt=0,gl='';
 const gsets=[CON.map((c,i)=>({id:'C'+(i+1),t:c.he,en:c.en,d:c.def,m:[c.where,c.alt?('מונחים חלופיים: '+c.alt):''].filter(Boolean).join(' · ')})),TECH.map((c,i)=>({id:'T'+(i+1),t:c.he||c.en,en:c.he?c.en:'',d:c.def,m:[c.id,c.alt?('שמות חלופיים: '+c.alt):''].filter(Boolean).join(' · ')}))];
 for(const s of gsets)s.sort((a,b)=>a.t.localeCompare(b.t,'he'));
 const first=t=>{const c=(t||'').trim()[0]||'';return /[A-Za-z]/.test(c)?c.toUpperCase():c};
 const drawG=()=>{const f=normText($('#gq').value);const list=gsets[gt].filter(x=>(!gl||first(x.t)===gl)&&(!f||normText(x.t+' '+x.en+' '+x.d+' '+x.m).includes(f)));
- $('#gl').innerHTML=list.map(x=>`<details id="${x.id}"><summary><span class="t">${esc(x.t)}</span>${x.en?`<span class="en">${esc(x.en)}</span>`:''}</summary><div class="body"><p>${fmt(x.d)}</p>${x.m?`<p class="meta">${esc(plain(x.m))}</p>`:''}</div></details>`).join('')||'<p class="meta">לא נמצאו מונחים. נסו את החיפוש בראש העמוד.</p>';
+ $('#gl').innerHTML=list.map(x=>`<details id="${x.id}"><summary><span class="t">${esc(x.t)}</span>${x.en?`<span class="en">${esc(x.en)}</span>`:''}</summary><div class="body"><p>${fmt(x.d)}</p>${x.id[0]==='C'&&XDEF[x.t]?`<p><a class="xdef" href="https://giladkeinan.github.io/mrfps-site/${XDEF[x.t]}" target="_blank" rel="noopener" title="${esc(x.t)} – ההגדרה המורחבת באתר מושגי השלד והנתונים של MRFPS">הגדרה מורחבת ↗</a></p>`:''}${x.m?`<p class="meta">${esc(plain(x.m))}</p>`:''}</div></details>`).join('')||'<p class="meta">לא נמצאו מונחים. נסו את החיפוש בראש העמוד.</p>';
  $('#gc').textContent=`${list.length} מתוך ${gsets[gt].length}`;
  const L=[...new Set(gsets[gt].map(x=>first(x.t)))].sort((a,b)=>a.localeCompare(b,'he'));
  $('#let').innerHTML=['הכול',...L].map(l=>`<button type="button" aria-pressed="${(l==='הכול'&&!gl)||l===gl}" data-l="${esc(l)}">${esc(l)}</button>`).join('')};
