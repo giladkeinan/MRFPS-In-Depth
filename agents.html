@@ -69,7 +69,7 @@ td a{text-decoration:none}td a:hover{text-decoration:underline}
 @keyframes fl{0%,40%{background:var(--hl)}100%{background:var(--bg)}}
 .hidden{display:none}
 @media(max-width:860px){.cols{grid-template-columns:minmax(0,1fr)}html{scroll-padding-top:190px}}
-</style>
+.pill.pill-note{background:transparent;border-style:dashed;cursor:default}</style>
 </head>
 <body>
 <header><div class="in">
@@ -141,7 +141,7 @@ A.forEach((a,i)=>{
  if(a.group!==gi){if(gi>=0)html+='</section>';gi=a.group;const g=DATA.groups[gi];html+=`<section class="g"><h2 class="grp">${esc(g[0])}</h2>${g[1]?`<p class="gi">${esc(g[1])}</p>`:''}`}
  html+=`<article class="card" id="A${i+1}" data-i="${i}">
  <h3><span class="n">${i+1}</span><span class="nm">${esc(a.name)}</span>${a.alt?`<span class="sub">${esc(a.alt)}</span>`:''}${a.basis==='part'?'<span class="part">פירוט חלקי במקורות</span>':''}</h3>
- <div class="pills">${a.comps.map(engPill).join('')}${a.cross?'<span class="pill">רוחבי</span>':''}${a.layers.map(layPill).join('')}<a class="pill" href="${HOME}#A${i+1}">בטבלת הסוכנים בדף הבית ←</a></div>
+ <div class="pills">${a.comps.map(engPill).join('')}${a.cross?'<span class="pill pill-note" title="סוכן רוחבי: משרת כמה רכיבים ולא רכיב אחד">רוחבי</span>':''}${a.layers.map(layPill).join('')}<a class="pill" href="${HOME}#A${i+1}">בטבלת הסוכנים בדף הבית ←</a></div>
  <p class="when"><b>מתי פועל:</b> ${fmt(a.when)}</p>
  <div class="cols"><div><h4>קלט</h4><ul>${a.inp.map(t=>`<li>${fmt(t)}</li>`).join('')}</ul></div>
  <div><h4>עיבוד, שלב אחרי שלב</h4><ol>${a.steps.map(t=>`<li>${fmt(t)}</li>`).join('')}</ol></div>
